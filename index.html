@@ -3,19 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Dr. Bari — Internal Medicine</title>
+<title>Dr. Venu Katike — Internal Medicine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f7f8fb; --card:#ffffff; --ink:#1b1f24; --muted:#667085;
-    --primary:#0ea5a4; --primary-ink:#083a39; --ring:rgba(14,165,164,.2);
-    --brand:#0ea5a4; --accent:#0ea5a4;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
-  a{color:inherit;text-decoration:none}
-  .container{max-width:1120px;margin:0 auto;padding:0 20px}
+  :root{--bg:#f7f8fb;--card:#ffffff;--ink:#1b1f24;--muted:#667085;--primary:#0ea5a4;--primary-ink:#083a39;--ring:rgba(14,165,164,.2)}
+  *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+  a{color:inherit;text-decoration:none} .container{max-width:1120px;margin:0 auto;padding:0 20px}
   /* Nav */
   .nav{position:sticky;top:0;z-index:50;background:rgba(247,248,251,.8);backdrop-filter:saturate(130%) blur(8px);border-bottom:1px solid #e6eaf0}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
@@ -26,14 +20,73 @@
   .nav-links a:hover{background:#eaf7f7;color:var(--primary-ink)}
   .burger{display:none;font-size:24px;padding:6px 10px;border-radius:8px}
   /* Hero */
+
+/* --- HERO FIX --- */
+.hero-card{
+  display:grid;
+  grid-template-columns: 360px 1fr;   /* left photo column is fixed */
+  gap:28px;
+  align-items: stretch;
+  background: var(--card);
+  border:1px solid #e7ecf2;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(8,58,57,.06);
+  overflow:hidden;                    /* prevent bleed */
+}
+
+/* Left column = gradient panel with stacked content */
+.hero-left{
+  background: linear-gradient(135deg,#0ea5a4,#83e2dd);
+  padding:24px;
+  display:flex;
+  flex-direction:column;              /* stack photo + caption */
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* Photo */
+.hero-photo{
+  width:100%;
+  max-width: 300px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius:16px;
+  border:4px solid rgba(255,255,255,.6);
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+
+/* Caption under photo */
+.hero-caption{
+  text-align:center;
+  color:#083a39;
+}
+.hero-caption h2{
+  margin:0;
+  font-size:1.35rem;
+  font-weight:800;
+}
+.hero-caption .role{
+  color:#e9fffe;
+  font-weight:600;
+  letter-spacing:.2px;
+}
+
+/* Right column spacing */
+.hero-right{ padding:28px }
+
+/* Responsive: stack on mobile */
+@media (max-width: 980px){
+  .hero-card{ grid-template-columns: 1fr; }
+  .hero-left{ min-height:auto; }
+}
+
+
   .hero{padding:48px 0 12px}
-  .hero-card{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:stretch;background:var(--card);border:1px solid #e7ecf2;border-radius:18px;box-shadow:0 10px 30px rgba(8,58,57,.06);overflow:hidden}
-  .hero-left{background:linear-gradient(135deg,#0ea5a4, #83e2dd);padding:24px;display:flex;flex-direction:column;justify-content:end;position:relative}
-  .hero-avatar{position:absolute;inset:auto 0 24px 24px;display:flex;align-items:center;gap:12px}
-  .avatar{width:74px;height:74px;border-radius:16px;border:3px solid rgba(255,255,255,.7);background:url('https://images.unsplash.com/photo-1606813902917-31cc4d4b1b9a?auto=format&fit=crop&w=300&q=80') center/cover no-repeat}
-  .hero-name{color:#fff;font-weight:800}
-  .hero-cred{color:#e9fffe;font-size:.9rem}
-  .hero-right{padding:28px}
+    
+  /* .hero-card{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:stretch;background:var(--card);border:1px solid #e7ecf2;border-radius:18px;box-shadow:0 10px 30px rgba(8,58,57,.06);overflow:hidden} */
+  /* .hero-left{background:linear-gradient(135deg,#0ea5a4,#83e2dd);padding:24px;display:flex;align-items:center;justify-content:center;position:relative} */
+  .hero-left img{width:68%;max-width:360px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.15);border:4px solid rgba(255,255,255,.6)}
+  .hero-right{padding:18px}
   h1{font-family:"Playfair Display",serif;font-weight:600;font-size:2.2rem;margin:0 0 8px}
   .sub{color:var(--muted);margin-bottom:18px}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
@@ -48,8 +101,7 @@
   h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.8rem;margin:0 0 20px;text-align:center}
   .lead{color:var(--muted);text-align:center;max-width:760px;margin:0 auto 26px}
   /* Services */
-  .grid{display:grid;gap:18px}
-  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid{display:grid;gap:18px} .grid-3{grid-template-columns:repeat(3,1fr)}
   .card{background:var(--card);border:1px solid #e7ecf2;border-radius:16px;padding:18px 18px 20px}
   .svc{display:flex;align-items:flex-start;gap:12px}
   .icon{width:42px;height:42px;border-radius:12px;background:#eaf7f7;color:var(--primary-ink);display:grid;place-items:center;font-size:20px}
@@ -62,16 +114,13 @@
   .titem h4{margin:0 0 4px}
   /* Testimonials */
   .carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-  .carousel::-webkit-scrollbar{height:8px}
-  .carousel::-webkit-scrollbar-thumb{background:#d6dde6;border-radius:999px}
+  .carousel::-webkit-scrollbar{height:8px} .carousel::-webkit-scrollbar-thumb{background:#d6dde6;border-radius:999px}
   .tcard{scroll-snap-align:start;min-width:280px;max-width:380px}
-  blockquote{margin:0;color:#0b1720;font-weight:600}
-  blockquote span{display:block;color:var(--muted);font-weight:600;margin-top:10px}
+  blockquote{margin:0;color:#0b1720;font-weight:600} blockquote span{display:block;color:var(--muted);font-weight:600;margin-top:10px}
   /* Contact */
   .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
   .form{background:var(--card);border:1px solid #e7ecf2;border-radius:16px;padding:18px}
-  label{font-weight:600;font-size:.95rem}
-  .field{margin:10px 0 14px}
+  label{font-weight:600;font-size:.95rem} .field{margin:10px 0 14px}
   input,textarea{width:100%;padding:12px 14px;border:1px solid #d9e1ea;border-radius:12px;background:#fff;font:inherit;outline:0}
   input:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--ring)}
   .aside{background:var(--card);border:1px solid #e7ecf2;border-radius:16px;padding:18px}
@@ -79,23 +128,12 @@
   .kv div:first-child{color:var(--muted)}
   /* Footer */
   footer{padding:28px 0;color:var(--muted);text-align:center}
-  /* Sticky mobile book button */
-  .sticky-book{display:none;position:fixed;left:12px;right:12px;bottom:14px;background:var(--primary);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;box-shadow:0 14px 30px var(--ring);z-index:60}
+  /* Sticky mobile CTA (optional) */
+  /* .sticky-book{display:none;position:fixed;left:12px;right:12px;bottom:14px;background:var(--primary);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;box-shadow:0 14px 30px var(--ring);z-index:60} */
   /* Responsive */
-  @media (max-width: 980px){
-    .hero-card{grid-template-columns:1fr}
-    .hero-left{min-height:200px}
-    .avatar{width:64px;height:64px}
-    .grid-3{grid-template-columns:1fr 1fr}
-    .contact{grid-template-columns:1fr}
-  }
-  @media (max-width: 640px){
-    .nav-links{display:none}
-    .burger{display:block;color:var(--ink);background:#eaf1f7}
-    .grid-3{grid-template-columns:1fr}
-    .sticky-book{display:block}
-  }
-  /* Mobile menu */
+  @media (max-width:980px){.hero-card{grid-template-columns:1fr}.hero-left{min-height:200px}.grid-3{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}}
+  @media (max-width:640px){.nav-links{display:none}.burger{display:block;color:var(--ink);background:#eaf1f7}.grid-3{grid-template-columns:1fr}}
+  /* Drawer */
   .drawer{position:fixed;inset:56px 0 auto 0;background:#fff;border-top:1px solid #e6eaf0;box-shadow:0 14px 30px rgba(0,0,0,.06);padding:12px 20px;display:none}
   .drawer a{display:block;padding:12px 6px;border-radius:10px;color:var(--muted);font-weight:700}
   .drawer a:hover{background:#eaf7f7;color:var(--primary-ink)}
@@ -110,16 +148,12 @@
     <div class="brand">
       <div class="brand-badge">Dr</div>
       <div>
-        <div style="font-weight:800">Dr. John Smith</div>
-        <div style="font-size:.85rem;color:var(--muted)">Internal Medicine • Primary Care</div>
+        <div style="font-weight:800">Dr. Venu Katike</div>
+        <div style="font-size:.85rem;color:#667085">Internal Medicine • Primary Care</div>
       </div>
     </div>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#training">Training</a>
-      <a href="#testimonials">Reviews</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#services">Services</a><a href="#training">Training</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a>
     </nav>
     <button class="burger" aria-label="Menu" id="burger">☰</button>
   </div>
@@ -133,25 +167,23 @@
 </header>
 
 <!-- Hero -->
-<section class="hero">
+<section class="hero" id="about">
   <div class="container">
     <div class="hero-card">
       <div class="hero-left">
-        <div class="hero-avatar">
-          <div class="avatar" aria-hidden="true"></div>
-          <div>
-            <div class="hero-name">Dr. John Smith, MD</div>
-            <div class="hero-cred">Board-Certified • ABIM</div>
-          </div>
-        </div>
+        <img src="img.png" alt="Dr. Venu Katike portrait">
+         <p style="margin-top:5px; font-size:1.4rem; font-weight:700; color:#083a39;">
+          Dr. Venu Katike, MD
+         </p>
+        <p style="margin-top:5px; font-size:1rem; color:#667085;">
+          Internal Medicine • Primary Care
+        </p>
       </div>
       <div class="hero-right">
         <h1>Compassionate, evidence-based care for every stage of life.</h1>
         <p class="sub">15+ years in internal medicine, focused on prevention, chronic disease management, and personalized wellness plans.</p>
         <div class="chips">
-          <span class="chip">Preventive Care</span>
-          <span class="chip">Diabetes & Hypertension</span>
-          <span class="chip">Telemedicine</span>
+          <span class="chip">Preventive Care</span><span class="chip">Diabetes & Hypertension</span><span class="chip">Telemedicine</span>
         </div>
         <div class="cta">
           <a class="btn btn-primary" href="#contact">Book Appointment</a>
@@ -168,73 +200,25 @@
     <h2>Clinical Services</h2>
     <p class="lead">Broad, continuous care with coordinated referrals when needed.</p>
     <div class="grid grid-3">
-      <article class="card svc">
-        <div class="icon">🩺</div>
-        <div>
-          <h3>General Checkups</h3>
-          <p class="muted">Annual exams, screenings, and lifestyle counseling.</p>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="icon">🧪</div>
-        <div>
-          <h3>Diagnostics</h3>
-          <p class="muted">Lab workup, ECG, imaging coordination, and interpretation.</p>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="icon">❤️</div>
-        <div>
-          <h3>Chronic Care</h3>
-          <p class="muted">Diabetes, hypertension, thyroid, cholesterol management.</p>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="icon">💊</div>
-        <div>
-          <h3>Medication Review</h3>
-          <p class="muted">Polypharmacy safety checks and optimization.</p>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="icon">📞</div>
-        <div>
-          <h3>Telemedicine</h3>
-          <p class="muted">Secure virtual consultations for follow-ups and advice.</p>
-        </div>
-      </article>
-      <article class="card svc">
-        <div class="icon">👨‍👩‍👧</div>
-        <div>
-          <h3>Family Care</h3>
-          <p class="muted">Continuity for adults & seniors with coordinated specialists.</p>
-        </div>
-      </article>
+      <article class="card svc"><div class="icon">🩺</div><div><h3>General Checkups</h3><p class="muted">Annual exams, screenings, and lifestyle counseling.</p></div></article>
+      <article class="card svc"><div class="icon">🧪</div><div><h3>Diagnostics</h3><p class="muted">Lab workup, ECG, imaging coordination, and interpretation.</p></div></article>
+      <article class="card svc"><div class="icon">❤️</div><div><h3>Chronic Care</h3><p class="muted">Diabetes, hypertension, thyroid, cholesterol management.</p></div></article>
+      <article class="card svc"><div class="icon">💊</div><div><h3>Medication Review</h3><p class="muted">Polypharmacy safety checks and optimization.</p></div></article>
+      <article class="card svc"><div class="icon">📞</div><div><h3>Telemedicine</h3><p class="muted">Secure virtual consultations for follow-ups and advice.</p></div></article>
+      <article class="card svc"><div class="icon">👨‍👩‍👧</div><div><h3>Family Care</h3><p class="muted">Continuity for adults & seniors with coordinated specialists.</p></div></article>
     </div>
   </div>
 </section>
 
-<!-- Training / Timeline -->
+<!-- Training -->
 <section id="training">
   <div class="container">
     <h2>Education & Training</h2>
     <div class="timeline card">
-      <div class="titem">
-        <h4>MD, Internal Medicine</h4>
-        <div class="muted">Harvard Medical School • 2009</div>
-      </div>
-      <div class="titem">
-        <h4>Residency</h4>
-        <div class="muted">Massachusetts General Hospital • 2012</div>
-      </div>
-      <div class="titem">
-        <h4>Board Certification</h4>
-        <div class="muted">American Board of Internal Medicine • Active</div>
-      </div>
-      <div class="titem">
-        <h4>Professional Memberships</h4>
-        <div class="muted">ACP, AHA</div>
-      </div>
+      <div class="titem"><h4>MD, Internal Medicine</h4><div class="muted">Harvard Medical School • 2009</div></div>
+      <div class="titem"><h4>Residency</h4><div class="muted">Massachusetts General Hospital • 2012</div></div>
+      <div class="titem"><h4>Board Certification</h4><div class="muted">American Board of Internal Medicine • Active</div></div>
+      <div class="titem"><h4>Professional Memberships</h4><div class="muted">ACP, AHA</div></div>
     </div>
   </div>
 </section>
@@ -245,21 +229,9 @@
     <h2>Patient Stories</h2>
     <p class="lead">What patients say about their care experience.</p>
     <div class="carousel">
-      <article class="card tcard">
-        <blockquote>“Dr. Smith explains everything with patience and clarity.”
-          <span>— Sarah M.</span>
-        </blockquote>
-      </article>
-      <article class="card tcard">
-        <blockquote>“My blood pressure is finally controlled. I feel better than ever.”
-          <span>— James K.</span>
-        </blockquote>
-      </article>
-      <article class="card tcard">
-        <blockquote>“Telemedicine was smooth and convenient. Highly recommend.”
-          <span>— Emily R.</span>
-        </blockquote>
-      </article>
+      <article class="card tcard"><blockquote>“Dr. Katike explains everything with patience and clarity.”<span>— Sarah M.</span></blockquote></article>
+      <article class="card tcard"><blockquote>“My blood pressure is finally controlled. I feel better than ever.”<span>— James K.</span></blockquote></article>
+      <article class="card tcard"><blockquote>“Telemedicine was smooth and convenient. Highly recommend.”<span>— Emily R.</span></blockquote></article>
     </div>
   </div>
 </section>
@@ -270,32 +242,20 @@
     <h2>Book an Appointment</h2>
     <p class="lead">Leave your details and our staff will reach out to confirm a slot.</p>
     <div class="contact">
-   <form class="form" id="apptForm">
-  <div class="field">
-    <label for="name">Full Name</label>
-    <input id="name" name="name" placeholder="Jane Doe" required />
-  </div>
-  <div class="field">
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" placeholder="jane@email.com" required />
-  </div>
-  <div class="field">
-    <label for="phone">Phone</label>
-    <input id="phone" name="phone" inputmode="tel" placeholder="+1 (555) 000-0000" />
-  </div>
-  <div class="field">
-    <label for="msg">Message</label>
-    <textarea id="msg" name="msg" rows="4" placeholder="Tell us briefly about your concern"></textarea>
-  </div>
-  <button class="btn btn-primary" type="submit">Request Appointment</button>
-</form>
+      <form class="form" id="apptForm">
+        <div class="field"><label for="name">Full Name</label><input id="name" name="name" placeholder="Jane Doe" required /></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="jane@email.com" required /></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" inputmode="tel" placeholder="+91 63033 26134" /></div>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" rows="4" placeholder="Tell us briefly about your concern"></textarea></div>
+        <button class="btn btn-primary" type="submit">Request Appointment</button>
+      </form>
       <aside class="aside">
         <h3 style="margin:0 0 8px">Clinic Info</h3>
         <div class="kv">
-          <div>Address</div><div>123 Medical St, New York, USA</div>
-          <div>Email</div><div>dr.johnsmith@email.com</div>
-          <div>Phone</div><div>+1 555-123-4567</div>
-          <div>Hours</div><div>Mon–Fri: 9:00–17:00</div>
+          <div>Address</div><div>Alreyyan Hospital, Near Bus Stand, Bhiknoor, 503101</div>
+          <div>Email</div><div>dr.VenuKatike@email.com</div>
+          <div>Phone</div><div>+91 6303326134</div>
+          <div>Hours</div><div>Mon–Sun: 9:00 AM–11:00 PM</div>
         </div>
         <div class="card" style="margin-top:10px">
           <div class="muted" style="font-weight:700;margin-bottom:6px">Telemedicine</div>
@@ -307,11 +267,8 @@
 </section>
 
 <footer>
-  <div class="container">© 2025 Dr. John Smith • All rights reserved</div>
+  <div class="container">© 2025 Dr. Venu Katike • All rights reserved</div>
 </footer>
-
-<!-- Sticky mobile CTA -->
-<a class="sticky-book" href="#contact">Book Appointment</a>
 
 <script>
   // Mobile drawer
@@ -320,39 +277,32 @@
   burger?.addEventListener('click', ()=> drawer.classList.toggle('open'));
   function closeDrawer(){ drawer.classList.remove('open'); }
 
-  // Fake form handling (no backend)
-  //const form = document.getElementById('apptForm');
-  //form?.addEventListener('submit', (e)=>{
-   // e.preventDefault();
-   // const note = document.getElementById('formNote');
-   // note.textContent = "Thank you! We’ve received your request and will contact you shortly.";
-   // form.reset();
-//  });
-
-const form = document.getElementById('apptForm');
+  // WhatsApp submit (opens app on mobile, web on desktop)
+  const form = document.getElementById('apptForm');
   form?.addEventListener('submit', (e)=>{
     e.preventDefault();
 
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const phone = document.getElementById('phone').value;
-    const msg = document.getElementById('msg').value;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const msg = document.getElementById('msg').value.trim();
 
-    // ✅ Replace with your doctor’s WhatsApp number (no + or spaces)
-    const doctorNumber = "+91 6303326134"; // Example: +1 555-123-4567 → "15551234567"
+    // WhatsApp requires E.164 digits only, no + or spaces:
+    const doctorNumber = "916303326134"; // +91 6303326134 -> 916303326134
 
-    const text = `🩺 New Appointment Request%0A
-    👤 Name: ${encodeURIComponent(name)}%0A
-    📧 Email: ${encodeURIComponent(email)}%0A
-    📞 Phone: ${encodeURIComponent(phone)}%0A
-    💬 Message: ${encodeURIComponent(msg)}`;
+    const text = `🩺 New Appointment Request%0A`+
+                 `👤 Name: ${encodeURIComponent(name)}%0A`+
+                 `📧 Email: ${encodeURIComponent(email)}%0A`+
+                 `📞 Phone: ${encodeURIComponent(phone)}%0A`+
+                 `💬 Message: ${encodeURIComponent(msg)}`;
 
-    const waLink = `https://wa.me/${doctorNumber}?text=${text}`;
+    // Detect mobile to prefer whatsapp:// on phones
+    const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+    const waDeepLink = `whatsapp://send?phone=${doctorNumber}&text=${text}`;
+    const waWebLink  = `https://wa.me/${doctorNumber}?text=${text}`;
 
-    // Open WhatsApp
-    window.open(waLink, "_blank");
+    window.open(isMobile ? waDeepLink : waWebLink, "_blank");
   });
-
 </script>
 </body>
 </html>
